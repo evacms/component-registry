@@ -1,0 +1,11 @@
+{
+    "repositories": [
+        {
+            "repo": "evacms/component-registry",
+            "vendor": "evacms",
+            "name": "Официальный набор компонентов",
+            "description": "",
+            "tags": []
+        }
+    ]
+}
