@@ -1,0 +1,21 @@
+{
+    "schema_version": 1,
+    "vendor": "evacms",
+    "name": "Официальный набор компонентов",
+    "description": "",
+    "license": "MIT",
+    "requires": {
+        "eva_version": ">=7.307",
+        "php": ">=8.1"
+    },
+    "components": {
+        "evacms-gridgallery": {
+            "name": "Gridgallery",
+            "description": "",
+            "path": "render/Evacms/Gridgallery",
+            "tags": [],
+            "depends": [],
+            "is_internal": false
+        }
+    }
+}
