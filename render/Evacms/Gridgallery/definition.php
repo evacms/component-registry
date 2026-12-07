@@ -8,9 +8,9 @@ return new class extends Molecule {
 	public function __construct()
 	{
 		parent::__construct();
-		$this->setCode("evacms_upriver_gridgallery")
-			->setComponentType("upriver-gridgallery")
-			->setName("Галерея сеткой 2")
+		$this->setCode("evacms_gridgallery")
+			->setComponentType("evacms-gridgallery")
+			->setName("Галерея сеткой")
 			->setMdiIcon("image-multiple")
 			->setColor("#39A82A")
 			->setHidden(true)
