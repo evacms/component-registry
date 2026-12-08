@@ -15,7 +15,7 @@ if (!defined("EVA_READY_TO_FIRE"))
 $slides=Components::create();
 foreach($props["gallery"]["value"] as $ind=>$item) {
     $lgObs[]=evaBlocks::getLightGalleryDynamicOb($item["path"],false);
-    $slides->push(Component::create("evacms-slidergallery-slide")->setProps($item)->appendProps(["index"=>$ind]));
+    $slides->push(Component::create("-slide")->setProps($item)->appendProps(["index"=>$ind]));
 }
 
 /*
@@ -39,7 +39,7 @@ $this->appendProps(["code"=>$code,"lg_obs"=>$lgObs]);
 
     <?php Component::create("evacms-slink")->setProps([
         "grid_class" => "none",
-        "edge_margins"=>!empty($props["edge_margins"]["value"])?$props["edge_margins"]["value"]:"none",
+        "edge_margins"=>!empty($props["edge_margins"]["value"]) ?? $props["edge_margins"]["value"],
         "stretch_edges"=>!empty($props["stretch_edges"]["value"])?$props["stretch_edges"]["value"]:"none",
         /*"disable_arrows" => 1,*/
         /*"no_slink_edge" => 0,*/

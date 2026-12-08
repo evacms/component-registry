@@ -26,6 +26,12 @@ return new class extends Molecule {
                 ->setName("Тянуть к краю")
                 ->setHidden(true)
                 ->setValues([""=>"Не тянуть","left"=>"Слева","right"=>"Справа","both"=>"В обе стороны"]),
+
+            Atom::checkbox("edge_margins")
+                ->setName("Отступы по краям")
+                ->setHidden(true)
+                ->setDefault(0),
+
 			Atom::gallery("gallery")
 				->setName("Галерея")
 				->setAddFields([
