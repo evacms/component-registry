@@ -1,0 +1,327 @@
+@import "system:animation";
+@import "system:respond";
+@import "template:colors";
+
+.slink-slider {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  -webkit-touch-callout: none;
+
+  img,
+  a {
+    -webkit-user-drag: none;
+    user-drag: none;
+  }
+
+  .orangeArrows {
+    .slink-btn-left, .slink-btn-right {
+      width: 50px; height: 50px;
+      &.dn {
+        display: block; opacity: 0.5;
+      }
+    }
+  }
+  width: calc(100% + 40px);
+
+    margin-left: -20px;
+
+  padding-left: 20px;
+  padding-right: 20px;
+
+  .slink-edge-left,
+  .slink-edge-right {
+    width: 50px;
+    background: red;
+    top: -10px;
+    height: calc(100% + 20px);
+    z-index: 100;
+    opacity: 0.2;
+  }
+
+  .slink-edge-left {
+    /*left: 19px;*/
+    left: 0px;
+    border-top-right-radius: 200px;
+    border-bottom-right-radius: 200px;
+    @include gradientRight(rgba(0,0,0,0.5), rgba(0,0,0,0));
+  }
+  .slink-edge-right {
+    /*right: 19px;*/
+    right: 0px;
+    border-top-left-radius: 200px;
+    border-bottom-left-radius: 200px;
+    @include gradientLeft(rgba(0,0,0,0), rgba(0,0,0,0.5));
+  }
+
+
+
+  .slink-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    &::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+  }
+  @include respond-to(h) {
+    .slink-scroll { cursor: grab; }
+  }
+  .slink-scroll.grabbing { cursor: grabbing; }
+
+  .slink-arrow-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    margin: 0;
+    background-color: $const-w;
+    color: $const-b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 14px change-color($const-b, $alpha: 0.18);
+    transition: opacity 0.2s, background-color 0.2s, box-shadow 0.2s, transform 0.2s;
+
+    &:hover {
+      box-shadow: 0 4px 18px change-color($const-b, $alpha: 0.26);
+    }
+  }
+
+  .slink-arrows--sides {
+    .slink-arrow-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 101;
+
+      &.dn {
+        display: none;
+      }
+    }
+
+    .slink-btn-left { left: 10px; }
+    .slink-btn-right { right: 10px; }
+
+    &.slink-arrows--sides_outside {
+      .slink-btn-left { left: -12px; }
+      .slink-btn-right { right: -12px; }
+
+      @include respond-to(l) {
+        .slink-btn-left { left: -50px; }
+        .slink-btn-right { right: -50px; }
+      }
+    }
+  }
+
+  .slink-arrows--top,
+  .slink-arrows--bottom {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .slink-arrow-btn.dn {
+      display: inline-flex;
+      opacity: 0.35;
+      pointer-events: none;
+      cursor: default;
+    }
+  }
+
+  .slink-arrows--top { margin-bottom: 14px; }
+  .slink-arrows--bottom { margin-top: 14px; }
+
+  .slink-arrows--top_left,
+  .slink-arrows--bottom_left { justify-content: flex-start; }
+
+  .slink-arrows--top_center,
+  .slink-arrows--bottom_center { justify-content: center; }
+
+  .slink-arrows--top_right,
+  .slink-arrows--bottom_right { justify-content: flex-end; }
+
+  &.slink-no-scroll {
+    .slink-arrows {
+      display: none;
+    }
+  }
+
+  &.slink-stretch-left,
+  &.slink-stretch-right,
+  &.slink-stretch-both {
+    .slink-viewport {
+      width: auto;
+    }
+  }
+
+  &.slink-stretch-left,
+  &.slink-stretch-both {
+    .slink-arrows--sides.slink-arrows--sides_outside {
+      .slink-btn-left { left: 10px; }
+    }
+  }
+
+  &.slink-stretch-right,
+  &.slink-stretch-both {
+    .slink-arrows--sides.slink-arrows--sides_outside {
+      .slink-btn-right { right: 10px; }
+    }
+  }
+
+  .smallArrows {
+    .slink-btn-right,
+    .slink-btn-left {
+      width: 40px; height: 40px; margin-top: -20px; top: 50%; box-shadow: 0 0 22px change-color($const-b, $alpha: 0.2);
+      z-index: 101;
+    }
+
+    .slink-btn-left { left: -0; }
+    .slink-btn-right { right: 0; }
+    @include respond-to(l) {
+      .slink-btn-left { left: -50px; }
+      .slink-btn-right { right: -50px; }
+    }
+  }
+  .bigArrows {
+    .slink-btn-right,
+    .slink-btn-left {
+      width: 60px; height: 60px; margin-top: -30px; top: 50%; /*box-shadow: 0 0 22px $b1-op80;*/
+      z-index: 101;
+      font-size: 70px; line-height: 1em;
+      &:before { top: -7px;  position: relative }
+    }
+    .slink-btn-right:before { left: -1px; }
+    .slink-btn-left:before { left: -8px; }
+
+    .slink-btn-left { left: -0px; }
+    .slink-btn-right { right: 0px; }
+    @media only screen and (min-width: 1500px) {
+      .slink-btn-left { left: -70px; }
+      .slink-btn-right { right: -70px; }
+    }
+  }
+
+  .slink-slides-wrap > .cell {
+/*    @include respond-to(s) {
+      min-width: calc(100% / 1 - 1rem);
+    }
+    @include respond-to(m) {
+      min-width: calc(100% / 2 - 1rem);
+    }
+    @include respond-to(h) {
+      min-width: calc(100% / 3 - 1rem);
+    }*/
+  }
+  @mixin generateSlideGrid($margin) {
+    .slink-slides-wrap {
+      margin-left: calc(-#{$margin} / 2);
+      width: calc(100% + #{$margin});
+    }
+    .slink-slides-wrap > .cell {
+      margin-left: calc(#{$margin} / 2);
+      margin-right: calc(#{$margin} / 2);
+    }
+
+
+    @include respond-to(s) {
+      .slink-slides-wrap.s-size-1 > .cell { min-width: calc(100% / 1 - #{$margin}); }
+      .slink-slides-wrap.s-size-2 > .cell { min-width: calc(100% / 2 - #{$margin}); }
+      .slink-slides-wrap.s-size-3 > .cell { min-width: calc(100% / 3 - #{$margin}); }
+      .slink-slides-wrap.s-size-4 > .cell { min-width: calc(100% / 4 - #{$margin}); }
+      .slink-slides-wrap.s-size-5 > .cell { min-width: calc(100% / 5 - #{$margin}); }
+      .slink-slides-wrap.s-size-6 > .cell { min-width: calc(100% / 6 - #{$margin}); }
+    }
+    @include respond-to(m) {
+      .slink-slides-wrap.m-size-1 > .cell { min-width: calc(100% / 1 - #{$margin}); }
+      .slink-slides-wrap.m-size-2 > .cell { min-width: calc(100% / 2 - #{$margin}); }
+      .slink-slides-wrap.m-size-3 > .cell { min-width: calc(100% / 3 - #{$margin}); }
+      .slink-slides-wrap.m-size-4 > .cell { min-width: calc(100% / 4 - #{$margin}); }
+      .slink-slides-wrap.m-size-5 > .cell { min-width: calc(100% / 5 - #{$margin}); }
+      .slink-slides-wrap.m-size-6 > .cell { min-width: calc(100% / 6 - #{$margin}); }
+    }
+    @include respond-to(h) {
+      .slink-slides-wrap.h-size-1 > .cell { min-width: calc(100% / 1 - #{$margin}); }
+      .slink-slides-wrap.h-size-2 > .cell { min-width: calc(100% / 2 - #{$margin}); }
+      .slink-slides-wrap.h-size-3 > .cell { min-width: calc(100% / 3 - #{$margin}); }
+      .slink-slides-wrap.h-size-4 > .cell { min-width: calc(100% / 4 - #{$margin}); }
+      .slink-slides-wrap.h-size-5 > .cell { min-width: calc(100% / 5 - #{$margin}); }
+      .slink-slides-wrap.h-size-6 > .cell { min-width: calc(100% / 6 - #{$margin}); }
+    }
+    @include respond-only-to(s) {
+       .slink-slides-wrap.only-s-onemore.s-size-1 > .cell { min-width: calc(100% / 1 - #{$margin} - 15%); }
+       .slink-slides-wrap.only-s-onemore.s-size-2 > .cell { min-width: calc(100% / 2 - #{$margin} - 5%); }
+       .slink-slides-wrap.only-s-onemore.s-size-3 > .cell { min-width: calc(100% / 3 - #{$margin} - 5%); }
+       .slink-slides-wrap.only-s-onemore.s-size-4 > .cell { min-width: calc(100% / 4 - #{$margin} - 5%); }
+       .slink-slides-wrap.only-s-onemore.s-size-5 > .cell { min-width: calc(100% / 5 - #{$margin} - 5%); }
+       .slink-slides-wrap.only-s-onemore.s-size-6 > .cell { min-width: calc(100% / 6 - #{$margin} - 5%); }
+     }
+     @include respond-only-to(m) {
+       .slink-slides-wrap.only-m-onemore.m-size-1 > .cell { min-width: calc(100% / 1 - #{$margin} - 15% / 1); }
+       .slink-slides-wrap.only-m-onemore.m-size-2 > .cell { min-width: calc(100% / 2 - #{$margin} - 13% / 2); }
+       .slink-slides-wrap.only-m-onemore.m-size-3 > .cell { min-width: calc(100% / 3 - #{$margin} - 11% / 3); }
+       .slink-slides-wrap.only-m-onemore.m-size-4 > .cell { min-width: calc(100% / 4 - #{$margin} - 9% / 4); }
+       .slink-slides-wrap.only-m-onemore.m-size-5 > .cell { min-width: calc(100% / 5 - #{$margin} - 7% / 5); }
+       .slink-slides-wrap.only-m-onemore.m-size-6 > .cell { min-width: calc(100% / 6 - #{$margin} - 5% / 6); }
+     }
+     @include respond-only-to(h) {
+       .slink-slides-wrap.only-h-onemore.h-size-1 > .cell { min-width: calc(100% / 1 - #{$margin} - 15% / 1); }
+       .slink-slides-wrap.only-h-onemore.h-size-2 > .cell { min-width: calc(100% / 2 - #{$margin} - 13% / 2); }
+       .slink-slides-wrap.only-h-onemore.h-size-3 > .cell { min-width: calc(100% / 3 - #{$margin} - 11% / 3); }
+       .slink-slides-wrap.only-h-onemore.h-size-4 > .cell { min-width: calc(100% / 4 - #{$margin} - 9% / 4); }
+       .slink-slides-wrap.only-h-onemore.h-size-5 > .cell { min-width: calc(100% / 5 - #{$margin} - 7% / 5); }
+       .slink-slides-wrap.only-h-onemore.h-size-6 > .cell { min-width: calc(100% / 6 - #{$margin} - 5% / 6); }
+     }
+  }
+
+  @include generateSlideGrid(1rem);
+
+  &.smallVariant {
+    @include generateSlideGrid(5px);
+  }
+
+
+
+
+  .firstMargin {
+    min-width: calc(100% / 12 * 2) !important;
+  }
+  .lastMargin {
+    min-width: calc(100% / 12 * 2) !important;
+  }
+
+  .pagination {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+
+    .pag-button {
+      flex: 1 1 auto;
+      width: auto;
+      height: 4px;
+      padding: 0;
+      border: none;
+      background-color: $pc100;
+      border-radius: 2px;
+      display: inline-block;
+      margin: 0;
+      cursor: pointer;
+      transition: background-color 0.2s;
+
+      &.active {
+        width: auto;
+        height: 4px;
+        background-color: $sc600;
+      }
+    }
+  }
+}

@@ -16,6 +16,33 @@
             "tags": [],
             "depends": [],
             "is_internal": false
+        },
+        "evacms-slidergallery": {
+            "name": "Slidergallery",
+            "description": "",
+            "path": "render/Evacms/Slidergallery",
+            "tags": [],
+            "depends": [
+                "evacms-slidergallery-slide",
+                "evacms-slink"
+            ],
+            "is_internal": false
+        },
+        "evacms-slidergallery-slide": {
+            "name": "Slidergallery slide",
+            "description": "",
+            "path": "render/Evacms/Slidergallery/Slide",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-slink": {
+            "name": "Slink",
+            "description": "",
+            "path": "render/Evacms/Slink",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
         }
     }
 }
