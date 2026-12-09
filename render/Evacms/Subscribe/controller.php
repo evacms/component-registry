@@ -6,12 +6,12 @@ if(!defined("EVA_READY_TO_FIRE")) die();
 /**
  * Форма подписки шлёт только email и accept (0/1).
  *
- * Ajax-first: см. ComponentMosgazAjaxFirstBase.
- *
  * @method $this setEmail(string $value)
  * @method string getEmailValue()
  * @method $this setAccept(int $value)
  * @method int getAcceptValue()
+ * @method $this setListToSubscribe(int $value)
+ * @method int getListToSubscribeValue()
  */
 return new class extends ComponentControlled
 {

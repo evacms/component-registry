@@ -6,42 +6,106 @@
  * Time: 12:51
  */
 
-use Eva\dynamicBlender;
-use Eva\Newsletters\ListsJoinerEditor;
-use Eva\Newsletters\MailValidator;
-use Eva\userBlender;
+use Eva\CategoriesRegistry;
+use Eva\GeneratedModels\NewslettersContact;
+use Eva\GeneratedModels\NewslettersContactBlender;
+use Eva\GeneratedModels\NewslettersContactLists;
+use Eva\GeneratedModels\NewslettersContactsListBlender;
+use Eva\Sql\Where;
+use EvaConst\NewslettersContactConst;
 
 /** @var $this Component */
 
 if (!defined("EVA_READY_TO_FIRE")) die();
-$errors=array();
-$allOk=-1;
-if(!empty($props["email"])) {
-    $allOk=0;
-    if(!$props["accept"]) {
-        $errors[]="Вы не дали согласие на обработку персональных данных.";
+$errors = [];
+$allOk = -1;
+$email = trim((string)($props["email"] ?? ""));
+$isSubmitted = array_key_exists("email", $props) && ($email !== "" || array_key_exists("accept", $props));
+
+if ($isSubmitted) {
+    $allOk = 0;
+    if (empty($props["accept"])) {
+        $errors[] = "Вы не дали согласие на обработку персональных данных.";
     }
-    $validator= MailValidator::getInstance();
-    if($validator->filterCheck($props["email"])) {
+    if ($email === "" || !filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email, "UTF-8") > 150) {
+        $errors[] = "Емайл введен с ошибкой.";
+    }
 
-        if(!$errors) {
-
-            $allOk=1;
-            $arrList=[];
-            $arrList[]=$this->getPropOrOption("list_to_subscribe");
-	        $nl = new Eva\Newsletters\ContactsEditor();
-	        $contactId = $nl->setProps(array("email" => $props["email"]))
-		        ->setListsIds($arrList)
-                ->setAllowUpdate(true)
-		        ->addContact();
-	        if($contactId) {
-		        ListsJoinerEditor::create()
-			        ->addContactsList(array($contactId), array(1));
-	        }
-
+    $listId = 0;
+    if (empty($errors)) {
+        $listId = (int)$this->getPropOrOption("list_to_subscribe");
+        if (
+            !class_exists(NewslettersContact::class)
+            || !CategoriesRegistry::getInstance()->isCategoryReady("newsletters_contact")
+            || !CategoriesRegistry::getInstance()->isCategoryReady("newsletters_contacts_list")
+        ) {
+            $errors[] = "Модуль рассылок не настроен.";
+        } elseif ($listId <= 0) {
+            $errors[] = "Не указан список рассылки для подписки.";
+        } else {
+            $listModel = NewslettersContactsListBlender::create()
+                ->setSelect(["id"])
+                ->getModelById($listId);
+            if (!$listModel) {
+                $errors[] = "Список рассылки не найден.";
+            }
         }
-    } else {
-        $errors[]="Емайл введен с ошибкой.";
+    }
+
+    if (empty($errors)) {
+        $normalizedEmail = mb_strtolower($email, "UTF-8");
+        $curContact = NewslettersContactBlender::create()
+            ->addImprovedWhere([
+                Where::field(NewslettersContactConst::field_email)->eq($normalizedEmail),
+            ])
+            ->getModelFirst();
+
+        if ($curContact) {
+            $curListIds = array_map("intval", $curContact->getLists()->getColumn("lists"));
+            $needUpdate = false;
+
+            if (!in_array($listId, $curListIds, true)) {
+                $curContact->getLists()->pushValue(
+                    NewslettersContactLists::createBlank()->setValue($listId)
+                );
+                $needUpdate = true;
+            }
+
+            $unsubLists = $curContact->getManualUnsubscribedLists();
+            $unsubIds = array_map("intval", $unsubLists->getColumn("manual_unsubscribed_lists"));
+            if (in_array($listId, $unsubIds, true)) {
+                $newUnsub = [];
+                foreach ($unsubLists as $unsubItem) {
+                    if ((int)$unsubItem->getValueValue() !== $listId) {
+                        $newUnsub[] = $unsubItem;
+                    }
+                }
+                $curContact->setManualUnsubscribedLists($newUnsub);
+                $needUpdate = true;
+            }
+
+            if ($needUpdate) {
+                if ($curContact->update()) {
+                    $allOk = 1;
+                } else {
+                    $errors[] = "Не удалось оформить подписку. Попробуйте позже.";
+                }
+            } else {
+                $allOk = 1;
+            }
+        } else {
+            $newContact = NewslettersContact::createBlank()
+                ->setEmail($normalizedEmail)
+                ->setLists([
+                    NewslettersContactLists::createBlank()->setValue($listId),
+                ]);
+
+            if ($newContact->insert()) {
+                $allOk = 1;
+            } else {
+                $errors[] = "Не удалось оформить подписку. Попробуйте позже.";
+            }
+        }
     }
 }
 ?>
