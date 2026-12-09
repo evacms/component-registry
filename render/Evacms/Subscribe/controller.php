@@ -1,0 +1,29 @@
+<?php
+
+if(!defined("EVA_READY_TO_FIRE")) die();
+
+
+/**
+ * Форма подписки шлёт только email и accept (0/1).
+ *
+ * Ajax-first: см. ComponentMosgazAjaxFirstBase.
+ *
+ * @method $this setEmail(string $value)
+ * @method string getEmailValue()
+ * @method $this setAccept(int $value)
+ * @method int getAcceptValue()
+ */
+return new class extends ComponentControlled
+{
+    public static function allowAjax(): bool
+    {
+        return true;
+    }
+	protected function schema(): array
+	{
+		return [
+			"email" => ComponentProp::text()->writable(),
+			"accept" => ComponentProp::integer()->writable(),
+		];
+	}
+};

@@ -43,6 +43,14 @@
             "tags": [],
             "depends": [],
             "is_internal": true
+        },
+        "evacms-subscribe": {
+            "name": "Subscribe",
+            "description": "",
+            "path": "render/Evacms/Subscribe",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
         }
     }
 }
