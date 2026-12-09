@@ -24,21 +24,14 @@ if(!empty($props["email"])) {
     $validator= MailValidator::getInstance();
     if($validator->filterCheck($props["email"])) {
 
-        /*$registered= userBlender::create()
-            ->addWhere(array("email"=>$props["email"]))
-            ->getFirst();
-
-        if(!$registered) {
-            $errors[]="Вы должны быть зарегистрированным пользователем.";
-        }*/
-
-
         if(!$errors) {
 
             $allOk=1;
+            $arrList=[];
+            $arrList[]=$this->getPropOrOption("list_to_subscribe");
 	        $nl = new Eva\Newsletters\ContactsEditor();
 	        $contactId = $nl->setProps(array("email" => $props["email"]))
-		        ->setListsIds(array(7, 8))
+		        ->setListsIds($arrList)
                 ->setAllowUpdate(true)
 		        ->addContact();
 	        if($contactId) {
@@ -46,25 +39,6 @@ if(!empty($props["email"])) {
 			        ->addContactsList(array($contactId), array(1));
 	        }
 
-
-
-	        /*
-	        $already= dynamicBlender::create()
-                ->getDynamic(evaLink::$evaPool["coins_cat"])
-                ->addWhere(array("name"=>"Подписка: {$props["email"]}","property_for_user"=>$registered["id"]))
-                ->getFirst();
-
-	        if($already) {
-                $errors[]="Вы уже получали бонусы за подписку.";
-            }
-
-	        if(!$errors) {
-                $date=new DateTime();
-                $expiry=$date->modify("30 days")->format("Y-m-d H:i:s");
-                MagicConins::changeuserCoins($registered["id"],false, 300, "Подписка: {$props["email"]}", $expiry);
-                $allOk=1;
-	        }
-	        */
         }
     } else {
         $errors[]="Емайл введен с ошибкой.";

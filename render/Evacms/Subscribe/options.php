@@ -10,8 +10,14 @@ return new class extends ComponentOptionsSchema {
                 ->setName("Класс кнопки 'Подписаться'")
                 ->setDefault("btnPrimary"),
             "chk_text" => ComponentOption::text()
-                    ->setName("Текст у чекбокса")
-                    ->setDefault("Даю согласие на обработку персональных данных")
+                ->setName("Текст у чекбокса")
+                ->setDefault("Даю согласие на обработку персональных данных"),
+
+            "list_to_subscribe" => ComponentOption::modelItem()
+                ->setName("Подписывать на список рассылки")
+                ->setCategory("newsletters_contacts_list")
+                ->req()
+
 
         ];
     }

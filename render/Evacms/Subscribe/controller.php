@@ -24,6 +24,7 @@ return new class extends ComponentControlled
 		return [
 			"email" => ComponentProp::text()->writable(),
 			"accept" => ComponentProp::integer()->writable(),
+			"list_to_subscribe" => ComponentProp::integer(),
 		];
 	}
 };
