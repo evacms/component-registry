@@ -51,6 +51,42 @@
             "tags": [],
             "depends": [],
             "is_internal": true
+        },
+        "evacms-smartfilter": {
+            "name": "Smartfilter",
+            "description": "",
+            "path": "render/Evacms/Smartfilter",
+            "tags": [],
+            "depends": [
+                "evacms-smartfilter-group",
+                "evacms-smartfilter-selected",
+                "evacms-smartfilter-trigger"
+            ],
+            "is_internal": false
+        },
+        "evacms-smartfilter-group": {
+            "name": "Smartfilter group",
+            "description": "",
+            "path": "render/Evacms/Smartfilter/Group",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-smartfilter-selected": {
+            "name": "Smartfilter selected",
+            "description": "",
+            "path": "render/Evacms/Smartfilter/Selected",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-smartfilter-trigger": {
+            "name": "Smartfilter trigger",
+            "description": "",
+            "path": "render/Evacms/Smartfilter/Trigger",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
         }
     }
 }
