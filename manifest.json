@@ -87,6 +87,332 @@
             "tags": [],
             "depends": [],
             "is_internal": true
+        },
+        "evacms-basket": {
+            "name": "Basket",
+            "description": "",
+            "path": "render/Evacms/Basket",
+            "tags": [],
+            "depends": [
+                "evacms-basket-address",
+                "evacms-basket-buyer",
+                "evacms-basket-comments",
+                "evacms-basket-contents",
+                "evacms-basket-delivery",
+                "evacms-basket-empty",
+                "evacms-basket-handlers",
+                "evacms-basket-intervals",
+                "evacms-basket-payment",
+                "evacms-basket-success",
+                "evacms-basket-summary"
+            ],
+            "is_internal": false
+        },
+        "evacms-basket-address": {
+            "name": "Basket address",
+            "description": "",
+            "path": "render/Evacms/Basket/Address",
+            "tags": [],
+            "depends": [
+                "evacms-basket-address-editor",
+                "evacms-basket-address-selector",
+                "evacms-basket-delivery-dadata",
+                "evacms-basket-delivery-pickup"
+            ],
+            "is_internal": true
+        },
+        "evacms-basket-address-editor": {
+            "name": "Basket address editor",
+            "description": "",
+            "path": "render/Evacms/Basket/Address/Editor",
+            "tags": [],
+            "depends": [
+                "evacms-basket-delivery-dadata"
+            ],
+            "is_internal": true
+        },
+        "evacms-basket-address-selector": {
+            "name": "Basket address selector",
+            "description": "",
+            "path": "render/Evacms/Basket/Address/Selector",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-basket-buyer": {
+            "name": "Basket buyer",
+            "description": "",
+            "path": "render/Evacms/Basket/Buyer",
+            "tags": [],
+            "depends": [
+                "evacms-basket-buyer-legaleditor",
+                "evacms-basket-buyer-legalselector",
+                "evacms-basket-buyer-recipienteditor",
+                "evacms-basket-buyer-recipientselector"
+            ],
+            "is_internal": true
+        },
+        "evacms-basket-buyer-legaleditor": {
+            "name": "Basket buyer legaleditor",
+            "description": "",
+            "path": "render/Evacms/Basket/Buyer/Legaleditor",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-basket-buyer-legalselector": {
+            "name": "Basket buyer legalselector",
+            "description": "",
+            "path": "render/Evacms/Basket/Buyer/Legalselector",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-basket-buyer-recipienteditor": {
+            "name": "Basket buyer recipienteditor",
+            "description": "",
+            "path": "render/Evacms/Basket/Buyer/Recipienteditor",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-basket-buyer-recipientselector": {
+            "name": "Basket buyer recipientselector",
+            "description": "",
+            "path": "render/Evacms/Basket/Buyer/Recipientselector",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-basket-comments": {
+            "name": "Basket comments",
+            "description": "",
+            "path": "render/Evacms/Basket/Comments",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-basket-contents": {
+            "name": "Basket contents",
+            "description": "",
+            "path": "render/Evacms/Basket/Contents",
+            "tags": [],
+            "depends": [
+                "evacms-basket-contents-item"
+            ],
+            "is_internal": true
+        },
+        "evacms-basket-contents-item": {
+            "name": "Basket contents item",
+            "description": "",
+            "path": "render/Evacms/Basket/Contents/Item",
+            "tags": [],
+            "depends": [
+                "evacms-basket-helpers-quantity"
+            ],
+            "is_internal": true
+        },
+        "evacms-basket-delivery": {
+            "name": "Basket delivery",
+            "description": "",
+            "path": "render/Evacms/Basket/Delivery",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-basket-delivery-dadata": {
+            "name": "Basket delivery dadata",
+            "description": "",
+            "path": "render/Evacms/Basket/Delivery/Dadata",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-basket-delivery-pickup": {
+            "name": "Basket delivery pickup",
+            "description": "",
+            "path": "render/Evacms/Basket/Delivery/Pickup",
+            "tags": [],
+            "depends": [
+                "evacms-basket-delivery-pickup-selector"
+            ],
+            "is_internal": true
+        },
+        "evacms-basket-delivery-pickup-list": {
+            "name": "Basket delivery pickup list",
+            "description": "",
+            "path": "render/Evacms/Basket/Delivery/Pickup/List",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-basket-delivery-pickup-selector": {
+            "name": "Basket delivery pickup selector",
+            "description": "",
+            "path": "render/Evacms/Basket/Delivery/Pickup/Selector",
+            "tags": [],
+            "depends": [
+                "evacms-basket-delivery-pickup-list"
+            ],
+            "is_internal": true
+        },
+        "evacms-basket-empty": {
+            "name": "Basket empty",
+            "description": "",
+            "path": "render/Evacms/Basket/Empty",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-basket-handlers": {
+            "name": "Basket handlers",
+            "description": "",
+            "path": "render/Evacms/Basket/Handlers",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-basket-helpers-internalaccount": {
+            "name": "Basket helpers internalaccount",
+            "description": "",
+            "path": "render/Evacms/Basket/Helpers/Internalaccount",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-basket-helpers-promocode": {
+            "name": "Basket helpers promocode",
+            "description": "",
+            "path": "render/Evacms/Basket/Helpers/Promocode",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-basket-helpers-quantity": {
+            "name": "Basket helpers quantity",
+            "description": "",
+            "path": "render/Evacms/Basket/Helpers/Quantity",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-basket-intervals": {
+            "name": "Basket intervals",
+            "description": "",
+            "path": "render/Evacms/Basket/Intervals",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-basket-pay": {
+            "name": "Basket pay",
+            "description": "",
+            "path": "render/Evacms/Basket/Pay",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-basket-payment": {
+            "name": "Basket payment",
+            "description": "",
+            "path": "render/Evacms/Basket/Payment",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-basket-success": {
+            "name": "Basket success",
+            "description": "",
+            "path": "render/Evacms/Basket/Success",
+            "tags": [],
+            "depends": [
+                "evacms-basket-pay"
+            ],
+            "is_internal": true
+        },
+        "evacms-basket-summary": {
+            "name": "Basket summary",
+            "description": "",
+            "path": "render/Evacms/Basket/Summary",
+            "tags": [],
+            "depends": [
+                "evacms-basket-helpers-internalaccount",
+                "evacms-basket-helpers-promocode"
+            ],
+            "is_internal": true
+        },
+        "evacms-orderdetail": {
+            "name": "Orderdetail",
+            "description": "",
+            "path": "render/Evacms/Orderdetail",
+            "tags": [],
+            "depends": [
+                "evacms-orderdetail-buyer",
+                "evacms-orderdetail-contents",
+                "evacms-orderdetail-delivery",
+                "evacms-orderdetail-pay",
+                "evacms-orderdetail-summary",
+                "evacms-orderdetail-tracking"
+            ],
+            "is_internal": false
+        },
+        "evacms-orderdetail-buyer": {
+            "name": "Orderdetail buyer",
+            "description": "",
+            "path": "render/Evacms/Orderdetail/Buyer",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-orderdetail-contents": {
+            "name": "Orderdetail contents",
+            "description": "",
+            "path": "render/Evacms/Orderdetail/Contents",
+            "tags": [],
+            "depends": [
+                "evacms-orderdetail-contents-item"
+            ],
+            "is_internal": true
+        },
+        "evacms-orderdetail-contents-item": {
+            "name": "Orderdetail contents item",
+            "description": "",
+            "path": "render/Evacms/Orderdetail/Contents/Item",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-orderdetail-delivery": {
+            "name": "Orderdetail delivery",
+            "description": "",
+            "path": "render/Evacms/Orderdetail/Delivery",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-orderdetail-pay": {
+            "name": "Orderdetail pay",
+            "description": "",
+            "path": "render/Evacms/Orderdetail/Pay",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-orderdetail-summary": {
+            "name": "Orderdetail summary",
+            "description": "",
+            "path": "render/Evacms/Orderdetail/Summary",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
+        },
+        "evacms-orderdetail-tracking": {
+            "name": "Orderdetail tracking",
+            "description": "",
+            "path": "render/Evacms/Orderdetail/Tracking",
+            "tags": [],
+            "depends": [],
+            "is_internal": true
         }
     }
 }
